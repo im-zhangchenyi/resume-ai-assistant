@@ -1,0 +1,44 @@
+{
+	"update_url": "https://clients2.google.com/service/update2/crx",
+	"manifest_version": 3,
+	"name": "Boss直聘 AI简历助手(for SCI)",
+	"version": "1.00",
+	"description": "AI智能读取和评估Boss直聘简历，支持推荐牛人、搜索牛人、沟通3个页面，高效简历筛选",
+	"permissions": ["scripting", "activeTab", "storage"],
+	"host_permissions": ["https://www.zhipin.com/*", "https://zhipin.com/*"],
+	"icons": {
+		"128": "images/icon.png"
+	},
+	"action": {
+		"default_popup": "popup.html",
+		"default_icon": "images/icon.png"
+	},
+	"content_scripts": [
+		{
+			"matches": ["https://www.zhipin.com/*"],
+			"js": ["resume.js", "templates.js", "content.js"],
+			"css": ["styles.css"],
+			"run_at": "document_idle"
+		},
+		{
+			"matches": ["https://www.zhipin.com/*"],
+			"js": ["resume-frame-script.js"],
+			"css": ["styles.css"],
+			"all_frames": true,
+			"run_at": "document_start"
+		}
+	],
+	"web_accessible_resources": [
+		{
+			"resources": ["images/*", "styles.css", "resume-frame-script.js", "relay-script.js"],
+			"matches": ["https://www.zhipin.com/*"]
+		}
+	],
+	"content_security_policy": {
+		"extension_pages": "script-src 'self'; object-src 'self'",
+		"sandbox": "sandbox allow-scripts allow-forms allow-popups allow-modals; script-src 'self' 'unsafe-inline' 'unsafe-eval'; child-src 'self'"
+	},
+	"background": {
+		"service_worker": "background.js"
+	}
+}
